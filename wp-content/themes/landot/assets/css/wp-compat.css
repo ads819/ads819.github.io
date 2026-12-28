@@ -1,0 +1,1288 @@
+/* ==========================================================================
+   LANDOT — WordPress / Elementor / WooCommerce compatibility overrides
+   Fonts: theme.css already enforces Inter with !important; nothing to do here.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Elementor: fluid full-width layout (the Shopify theme is viewport-fluid).
+   -------------------------------------------------------------------------- */
+
+/* All sections fluid to the viewport, like the Shopify core-wrap. */
+.elementor-section .elementor-container,
+.e-con.e-con-full {
+	max-width: 100% !important;
+}
+
+/* Inner sections never need the boxed 1140 limit. */
+.elementor-inner-section .elementor-container {
+	max-width: 100% !important;
+	padding: 0;
+}
+
+/* Neutralize default widget spacing — our classes handle rhythm. */
+.elementor .elementor-widget {
+	margin-bottom: 0 !important;
+}
+
+/* Elementor 3.x defaults .elementor-widget-wrap to display:flex + flex-wrap:wrap,
+   which turns vertically stacked widgets inside one column (label, heading,
+   text, inner section) into a horizontal wrap row — that is what pushed the
+   About "OUR SOLUTION" label and description to the far left while the title
+   and cards stayed centered. Force block stacking globally; specific overrides
+   below (philosophy-card, about-values__item, quiz-banner) have higher
+   specificity and continue to work. */
+.elementor-widget-wrap {
+	display: block !important;
+}
+
+/* Heading widget: Elementor 3.x/4.x ship with a default accent color
+   (#6e41e2 purple in 4.x, another default in 3.x) on .elementor-heading-title,
+   emitted either via a stylesheet rule or an inline <style> block. That
+   always wins over base.css h1-h6 because Elementor's CSS loads later, so
+   we must override with a rule heavy enough to neutralise both cases.
+   Color comes from the parent section; our section wrapper classes
+   (.dark-bg, .our-story, etc.) set it explicitly. */
+.elementor-widget-heading .elementor-heading-title,
+.elementor-widget-heading .elementor-heading-title.elementor-size-default,
+.elementor-widget-heading .elementor-heading-title.elementor-size-small,
+.elementor-widget-heading .elementor-heading-title.elementor-size-medium,
+.elementor-widget-heading .elementor-heading-title.elementor-size-large,
+.elementor-widget-heading .elementor-heading-title.elementor-size-xl,
+.elementor-widget-heading .elementor-heading-title.elementor-size-xxl {
+	margin: 0 !important;
+	padding: 0 !important;
+	color: inherit !important;
+	font: inherit !important;
+	font-weight: inherit !important;
+	font-size: inherit !important;
+	line-height: inherit !important;
+	letter-spacing: inherit !important;
+	text-transform: inherit !important;
+	text-align: inherit !important;
+}
+
+/* Dark-background sections force heading text white — the parent body is
+   light, so 'inherit' alone would propagate var(--color-text) instead. */
+.dark-bg .elementor-widget-heading .elementor-heading-title,
+.our-story .elementor-widget-heading .elementor-heading-title,
+.quiz-banner .elementor-widget-heading .elementor-heading-title,
+.dark-section .elementor-widget-heading .elementor-heading-title {
+	color: #fff !important;
+}
+
+/* Text editor: inherit colour; collapse first/last paragraph margins so the
+   widget wrapper's margins (set by the original class) are the only rhythm. */
+.elementor-widget-text-editor { color: inherit; }
+.elementor-text-editor > p:first-child { margin-top: 0; }
+.elementor-text-editor > p:last-child { margin-bottom: 0; }
+
+/* Image widget container shouldn't add bottom gaps. */
+.elementor-widget-image .elementor-widget-container { margin: 0; }
+.elementor-widget-image img { border-radius: 0; }
+
+/* Button widget: give native buttons the exact theme .button look.
+   Elementor ships size modifiers (elementor-button-size-default / small /
+   medium / large) that inject padding/height/font-size rules later in the
+   cascade — we need !important here or a freshly-inserted rule wins. Also,
+   Elementor 4.x tags the <a> with BOTH .elementor-button AND
+   .elementor-button-link — we target both classes so neither emits its own
+   border/background/padding. Subtle wrappers (.elementor-button-content-
+   wrapper, .elementor-button-text) are zeroed out below. */
+.elementor-widget-button { margin: 0 !important; }
+.elementor-widget-button .elementor-widget-container {
+	padding: 0 !important;
+	border: none !important;
+	background: transparent !important;
+}
+.elementor-widget-button .elementor-button,
+.elementor-widget-button .elementor-button-link,
+.elementor-widget-button .elementor-button.elementor-button-link,
+.elementor-widget-button .elementor-button.elementor-button-size-default,
+.elementor-widget-button .elementor-button.elementor-button-size-small,
+.elementor-widget-button .elementor-button.elementor-button-size-medium,
+.elementor-widget-button .elementor-button.elementor-button-size-large,
+.elementor-widget-button .elementor-button.elementor-button-size-xl,
+.elementor-widget-button .elementor-button.elementor-button-size-xxl {
+	display: inline-flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	height: var(--button-height, 44px) !important;
+	min-height: var(--button-height, 44px) !important;
+	padding: 0 2rem !important;
+	font-family: inherit !important;
+	font-size: 0.875rem !important;
+	font-weight: 400 !important;
+	letter-spacing: normal !important;
+	text-transform: none !important;
+	border-radius: 0 !important;
+	border: 1px solid var(--color-accent, #242424) !important;
+	background-color: var(--color-accent, #242424) !important;
+	color: var(--color-accent-text, #fff) !important;
+	text-decoration: none !important;
+	transition: all 0.2s ease !important;
+	line-height: 1 !important;
+	outline: none !important;
+}
+/* Kill Elementor 4.x inner wrapper styling that would otherwise add padding/
+   border around the .elementor-button element itself. */
+.elementor-widget-button .elementor-button-content-wrapper,
+.elementor-widget-button .elementor-button-text {
+	display: contents !important;
+	padding: 0 !important;
+	margin: 0 !important;
+	border: none !important;
+	background: transparent !important;
+}
+.elementor-widget-button .elementor-button-text {
+	font-family: inherit !important;
+	font-size: inherit !important;
+	font-weight: inherit !important;
+	color: inherit !important;
+	letter-spacing: inherit !important;
+}
+.elementor-widget-button .elementor-button:hover,
+.elementor-widget-button .elementor-button-link:hover,
+.elementor-widget-button .elementor-button:hover.elementor-button-size-default,
+.elementor-widget-button .elementor-button:hover.elementor-button-size-medium,
+.elementor-widget-button .elementor-button:hover.elementor-button-size-large {
+	background-color: transparent !important;
+	color: var(--color-accent, #242424) !important;
+}
+/* Our story: white outlined variant. Because Elementor merges and caches
+   its own CSS (wp-content/uploads/elementor/css/elementor-*.css) and that
+   cache wins specificity even over our !important rules, we kill EVERY
+   possible layer of the button's default framing from the section down. */
+.our-story .elementor-widget-button,
+.our-story .elementor-widget-button .elementor-widget-container,
+.our-story .elementor-widget-button .elementor-button,
+.our-story .elementor-widget-button .elementor-button-link,
+.our-story .elementor-widget-button .elementor-button-content-wrapper,
+.our-story .elementor-widget-button .elementor-button-text,
+.our-story .elementor-widget-button.elementor-button-wrapper {
+	border: none !important;
+	border-style: none !important;
+	border-width: 0 !important;
+	border-radius: 0 !important;
+	box-shadow: none !important;
+	outline: none !important;
+	background: transparent !important;
+	background-color: transparent !important;
+	padding: 0 !important;
+	margin: 0 !important;
+	transition: none !important;
+}
+/* Now put exactly ONE white 1px border ONLY on the actual clickable link
+   (both 3.x class and 4.x class variants). */
+.our-story .elementor-widget-button .elementor-button,
+.our-story .elementor-widget-button .elementor-button-link {
+	border: 1px solid #fff !important;
+	border-radius: 0 !important;
+	background: transparent !important;
+	background-color: transparent !important;
+	color: #fff !important;
+	height: 44px !important;
+	min-height: 44px !important;
+	min-width: 180px !important;
+	padding: 0 2rem !important;
+	font-size: 0.875rem !important;
+	display: inline-flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	text-decoration: none !important;
+	cursor: pointer !important;
+}
+.our-story .elementor-widget-button .elementor-button:hover,
+.our-story .elementor-widget-button .elementor-button-link:hover {
+	background: #fff !important;
+	background-color: #fff !important;
+	color: #252525 !important;
+}
+
+/* HTML widget: no container rhythm of its own. */
+.elementor-widget-html .elementor-widget-container { margin: 0; }
+
+/* Elementor background overlay sits behind content automatically; ensure it. */
+.elementor-section .elementor-background-overlay { z-index: 0; }
+.elementor-section .elementor-container { position: relative; z-index: 1; }
+
+/* --------------------------------------------------------------------------
+   Custom divider (section exists in the reference but has no style in
+   theme.css — a centered hairline with section-scale whitespace).
+   -------------------------------------------------------------------------- */
+.custom-divider {
+	padding: 30px 24px;
+}
+.custom-divider__line {
+	max-width: var(--page-width, 1352px);
+	margin: 0 auto;
+	border-top: 1px solid var(--color-border, #E0DEDD);
+}
+
+/* --------------------------------------------------------------------------
+   Admin bar: offset only when the sticky-header opt-in class is in use.
+   -------------------------------------------------------------------------- */
+.admin-bar .site-header--sticky { top: 32px; }
+@media (max-width: 782px) {
+	.admin-bar .site-header--sticky { top: 46px; }
+}
+
+/* --------------------------------------------------------------------------
+   Generic WordPress content (default editor / blocks / fallback notice).
+   -------------------------------------------------------------------------- */
+.landot-needs-elementor {
+	padding: 72px 15px;
+	text-align: center;
+	background: var(--color-bg, #FAF9F9);
+}
+.landot-needs-elementor__inner {
+	max-width: 620px;
+	margin: 0 auto;
+}
+.landot-needs-elementor h2 {
+	font-size: 27px;
+	font-weight: 600;
+	letter-spacing: normal;
+	margin: 0 0 16px;
+}
+.landot-needs-elementor p { color: var(--color-text-muted, #767676); }
+.landot-needs-elementor a {
+	display: inline-block;
+	margin-top: 8px;
+	padding: 10px 35px;
+	min-height: 44px;
+	background: var(--color-accent, #242424);
+	color: var(--color-accent-text, #fff);
+	font-size: 12px;
+	font-weight: 500;
+	letter-spacing: .6px;
+	text-transform: uppercase;
+	text-decoration: none;
+}
+
+.entry-content img,
+.comment-content img { border-radius: 0; }
+.alignwide, .alignfull { max-width: none; }
+
+/* --------------------------------------------------------------------------
+   WooCommerce — align shop chrome with the brand.
+   -------------------------------------------------------------------------- */
+.woocommerce,
+.woocommerce-page {
+	background: var(--color-bg, #FAF9F9);
+}
+
+.woocommerce-content .container,
+.woocommerce-content {
+	max-width: var(--page-width, 1352px);
+	margin: 0 auto;
+}
+
+.woocommerce-content { padding: 40px 24px 72px; max-width: 100%; }
+
+/* WooCommerce shop grid — Woo 默认用 float + 百分比宽度（4 列 22.05%），
+   与内置商店的 .landot-products-grid 视觉不一致。这里接管为同一套栅格，
+   并中和 li 的 float/width/margin，卡片本身（li 里的 a.product-card）
+   已由 theme.css 统一定义。 */
+.woocommerce ul.products,
+.woocommerce-page ul.products {
+	margin: 0 !important;
+	padding: 0 !important;
+	list-style: none !important;
+	display: grid !important;
+	grid-template-columns: repeat(4, 1fr) !important;
+	gap: 2.5rem !important;
+}
+.woocommerce ul.products::before,
+.woocommerce ul.products::after { display: none !important; }
+.woocommerce ul.products li.product,
+.woocommerce-page ul.products li.product {
+	float: none !important;
+	width: auto !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	min-width: 0 !important;
+	clear: none !important;
+}
+@media (max-width: 1024px) {
+	.woocommerce ul.products { grid-template-columns: repeat(3, 1fr) !important; }
+}
+@media (max-width: 768px) {
+	.woocommerce ul.products { grid-template-columns: repeat(2, 1fr) !important; gap: 1.5rem !important; }
+}
+@media (max-width: 480px) {
+	.woocommerce ul.products { grid-template-columns: 1fr !important; }
+}
+
+/* Result count / ordering — align with the brand instead of Woo defaults. */
+.woocommerce .woocommerce-result-count {
+	font-size: 0.8125rem;
+	color: var(--color-text-muted, #767676);
+	margin: 0 0 1.5rem;
+}
+.woocommerce .woocommerce-ordering { margin: 0 0 1.5rem; }
+.woocommerce .woocommerce-ordering select {
+	font-family: inherit;
+	font-size: 0.8125rem;
+	padding: 0.4rem 0.75rem;
+	border: 1px solid var(--color-border, #E0DEDD);
+	border-radius: 0;
+	background: var(--color-bg, #FAF9F9);
+	color: var(--color-text, #252525);
+}
+
+.woocommerce ul.products li.product .woocommerce-loop-product__title,
+.woocommerce div.product .product_title {
+	font-weight: 500;
+}
+
+.woocommerce .price,
+.woocommerce a.added_to_cart,
+.woocommerce .woocommerce-Price-amount {
+	color: var(--color-text, #252525);
+	font-weight: 500;
+}
+
+.woocommerce span.onsale {
+	min-height: 0;
+	min-width: 0;
+	padding: 6px 10px;
+	border-radius: 0;
+	background: var(--color-accent, #242424);
+	color: var(--color-accent-text, #fff);
+	font-weight: 500;
+	line-height: 1;
+	text-transform: uppercase;
+	font-size: 10px;
+}
+
+/* Buttons: single/archive. */
+.woocommerce a.button,
+.woocommerce button.button,
+.woocommerce input.button,
+.woocommerce #respond input#submit {
+	background: var(--color-accent, #242424);
+	color: var(--color-accent-text, #fff);
+	border: 1px solid var(--color-accent, #242424);
+	border-radius: 0;
+	padding: 10px 35px;
+	min-height: 44px;
+	font-size: 12px;
+	font-weight: 500;
+	letter-spacing: .6px;
+	text-transform: uppercase;
+	line-height: 1.4;
+	transition: opacity .12s ease;
+}
+.woocommerce a.button:hover,
+.woocommerce button.button:hover,
+.woocommerce input.button:hover,
+.woocommerce #respond input#submit:hover {
+	background: var(--color-accent, #242424);
+	color: var(--color-accent-text, #fff);
+	opacity: .82;
+}
+
+.woocommerce a.button.alt,
+.woocommerce button.button.alt,
+.woocommerce input.button.alt,
+.woocommerce #respond input#submit.alt,
+.woocommerce a.added_to_cart {
+	background: var(--color-accent, #242424);
+	color: var(--color-accent-text, #fff);
+}
+
+/* Forms / notices. */
+.woocommerce form .form-row input.input-text,
+.woocommerce form .form-row textarea,
+.select2-container .select2-selection--single {
+	border: 1px solid var(--color-border, #E0DEDD);
+	border-radius: 0;
+	padding: 10px 14px;
+	min-height: 44px;
+}
+
+.woocommerce-message,
+.woocommerce-info {
+	border-top-color: var(--color-accent, #242424);
+}
+.woocommerce-message::before,
+.woocommerce-info::before { color: var(--color-accent, #242424); }
+
+.woocommerce .woocommerce-message .button,
+.woocommerce .woocommerce-info .button {
+	background: var(--color-accent, #242424);
+	border-color: var(--color-accent, #242424);
+}
+
+/* Tabs. */
+.woocommerce div.product .woocommerce-tabs ul.tabs li { border-radius: 0; }
+.woocommerce div.product .woocommerce-tabs ul.tabs li.active { background: var(--color-bg, #FAF9F9); }
+
+/* --------------------------------------------------------------------------
+   WooCommerce mini-cart rendered inside the cart drawer.
+   -------------------------------------------------------------------------- */
+.cart-drawer .widget_shopping_cart_content { padding: 0; }
+.cart-drawer .woocommerce-mini-cart { list-style: none; margin: 0; padding: 0; }
+.cart-drawer .mini_cart_item {
+	display: flex;
+	gap: 1rem;
+	padding: 1rem 0;
+	border-bottom: 1px solid var(--color-border, #E0DEDD);
+}
+.cart-drawer .mini_cart_item a {
+	color: var(--color-text, #252525);
+	text-decoration: none;
+}
+.cart-drawer .mini_cart_item img {
+	width: 80px;
+	height: 80px;
+	object-fit: cover;
+	border-radius: 4px;
+}
+.cart-drawer .mini_cart_item .quantity {
+	font-size: 0.75rem;
+	color: var(--color-text-muted, #767676);
+	display: block;
+	margin-top: .25rem;
+}
+.cart-drawer .mini_cart_item .remove {
+	font-size: 1.25rem;
+	color: var(--color-text-muted, #767676) !important;
+	margin-left: auto;
+}
+.cart-drawer .woocommerce-mini-cart__total {
+	display: flex;
+	justify-content: space-between;
+	font-size: 0.875rem;
+	padding: .75rem 0;
+}
+.cart-drawer .woocommerce-mini-cart__buttons { display: flex; flex-direction: column; gap: .5rem; }
+.cart-drawer .woocommerce-mini-cart__buttons .button { width: 100%; text-align: center; }
+.cart-drawer .woocommerce-mini-cart__empty-message {
+	padding: 2rem 0;
+	text-align: center;
+	color: var(--color-text-muted, #767676);
+}
+
+/* ==========================================================================
+   Elementor structural equivalents.
+   Demo sections are built from classic sections/columns; these rules flatten
+   the Elementor wrapper chain so the rendered structure matches the
+   reference markup exactly.
+   ========================================================================== */
+
+/* Logical (in addition to physical) inter-widget spacing. */
+.elementor .elementor-widget { margin-block-end: 0 !important; }
+
+/* Safety: inner sections used as pure structural wrappers carry no padding.
+   NOTE: .quiz-banner__split is NOT in this list — theme.css deliberately gives
+   it the 5rem banner padding; zeroing it here (wp-compat loads later) crushed
+   the banner. */
+.shop-cat-grid.elementor-section,
+.philosophy-grid.elementor-section,
+.about-values__grid.elementor-section {
+	padding: 0 !important;
+}
+
+/* ------------------------------------------------------- About: philosophy */
+.about-section > .elementor-container {
+	max-width: var(--max-page-width, 1400px) !important;
+	margin: 0 auto !important;
+	padding: 0 var(--page-margin, 24px) !important;
+	display: grid !important;
+	grid-template-columns: 1fr 1fr !important;
+	gap: clamp(2rem, 5vw, 4rem) !important;
+	align-items: center !important;
+}
+.about-section > .elementor-container > .elementor-column {
+	width: 100% !important;
+	padding: 0 !important;
+}
+@media (max-width: 768px) {
+	.about-section > .elementor-container { grid-template-columns: 1fr !important; }
+}
+
+/* Problem grid: 2x2 (HTML widget, theme.css provides base) */
+.problem-grid {
+	display: grid !important;
+	grid-template-columns: repeat(2, 1fr) !important;
+	gap: clamp(1.75rem, 3vw, 2.75rem) clamp(1.5rem, 4vw, 3.5rem) !important;
+}
+@media (max-width: 768px) {
+	.problem-grid { grid-template-columns: 1fr !important; }
+}
+
+/* --------------------------------------------------- Our solution: 4 cards */
+/* 栅格定义只在 theme.css（block section + grid on .elementor-container）。
+   这里不要再写一份 display/grid-template —— 本文件在 theme.css 之后加载，
+   同名 !important 会互相盖掉，导致手机端横向滑动列表失效。 */
+
+/* Equal-height card: make column-wrap and widget-wrap flex to fill card */
+.philosophy-card .elementor-column-wrap,
+.philosophy-card .elementor-widget-wrap {
+	display: flex !important;
+	flex-direction: column !important;
+	height: 100% !important;
+}
+
+/* -------------------------------------------------------- Our promise: 3 up */
+/* 栅格同样只在 theme.css 定义，这里只保留卡片内部的等高拉伸。 */
+.about-values__item .elementor-column-wrap,
+.about-values__item .elementor-widget-wrap {
+	display: flex !important;
+	flex-direction: column !important;
+	height: 100% !important;
+}
+
+/* -------------------------------------------------------------- Quiz banner */
+/* 两栏栅格与 section 内边距只在 theme.css（.quiz-banner__split）。
+   这里保留的是 Elementor 列内部的居中与卡片宽度。 */
+/* Left column: text centered in left half */
+.quiz-banner__left.elementor-column {
+	display: flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+}
+.quiz-banner__left .elementor-column-wrap,
+.quiz-banner__left .elementor-widget-wrap {
+	width: 100% !important;
+}
+.quiz-banner__left .elementor-widget-wrap {
+	max-width: 400px !important;
+}
+/* Collapse the hidden bg/overlay HTML widget so it doesn't add height */
+.quiz-banner__left .elementor-widget-html .elementor-widget-container {
+	display: none !important;
+}
+/* Right column: card centered in right half */
+.quiz-banner__right.elementor-column {
+	display: flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+}
+.quiz-banner__right .elementor-widget-wrap,
+.quiz-banner__right .elementor-widget,
+.quiz-banner__right .elementor-widget-container {
+	display: flex !important;
+	width: 100% !important;
+	align-items: center !important;
+	justify-content: center !important;
+}
+/* Card: moderate rectangular shape matching reference */
+.quiz-banner__card {
+	max-width: 380px !important;
+	width: 100% !important;
+}
+
+/* --------------------------------------------------------- Shop by category */
+/* 栅格、自适应断点与手机端横向滑动全部在 theme.css —— 本文件只补
+   Elementor 图片/标题 widget 的卡片外观。 */
+.shop-cat-card.elementor-column {
+	display: block !important;
+	transition: opacity 0.25s ease;
+}
+.shop-cat-card.elementor-column:hover { opacity: 0.85; }
+.shop-cat-card .elementor-widget-image .elementor-widget-container {
+	position: relative;
+	overflow: hidden;
+	background: #f5f5f5;
+	aspect-ratio: 4 / 5;
+}
+.shop-cat-card .elementor-widget-image img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	transition: transform 0.35s ease;
+}
+.shop-cat-card:hover .elementor-widget-image img { transform: scale(1.04); }
+.shop-cat-card .elementor-widget-heading .elementor-heading-title {
+	padding-top: 0.85rem;
+	font-size: 0.9rem;
+	font-weight: 500;
+	margin: 0 0 0.35rem;
+	color: var(--color-text, #252525);
+}
+
+/* --------------------------------------------------------------- Our story */
+.our-story .elementor-widget-image .elementor-widget-container {
+	width: 100%;
+	min-height: 480px;
+}
+
+/* --------------------------------------------------------------- Search drawer */
+.search-drawer__overlay {
+	position: fixed;
+	inset: 0;
+	background: rgba(0, 0, 0, 0.4);
+	opacity: 0;
+	visibility: hidden;
+	transition: opacity 0.3s ease, visibility 0.3s ease;
+	z-index: 1100;
+}
+.search-drawer__overlay.is-open {
+	opacity: 1;
+	visibility: visible;
+}
+.search-drawer {
+	position: fixed;
+	top: 0;
+	left: 0;
+	right: 0;
+	background: var(--color-bg, #faf9f9);
+	border-bottom: 1px solid var(--color-border, #e0dedd);
+	box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+	transform: translateY(-100%);
+	transition: transform 0.35s ease;
+	z-index: 1200;
+	max-height: 100vh;
+	overflow-y: auto;
+}
+.search-drawer.is-open {
+	transform: translateY(0);
+}
+.search-drawer__inner {
+	max-width: var(--max-page-width, 1400px);
+	margin: 0 auto;
+	padding: 2.5rem var(--page-margin, 24px) 2.5rem;
+	position: relative;
+}
+.search-drawer__close {
+	position: absolute;
+	top: 1rem;
+	right: var(--page-margin, 24px);
+	background: transparent;
+	border: none;
+	font-size: 1.75rem;
+	line-height: 1;
+	color: var(--color-text, #252525);
+	cursor: pointer;
+	padding: 0.25rem;
+}
+.search-drawer__form {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+	border-bottom: 2px solid var(--color-text, #252525);
+	padding-bottom: 0.75rem;
+	margin-top: 0.5rem;
+}
+.search-drawer__icon {
+	flex: 0 0 auto;
+	color: var(--color-text-muted, #767676);
+}
+.search-drawer__input {
+	flex: 1 1 auto;
+	border: none;
+	background: transparent;
+	font-family: var(--font-body, Inter, sans-serif);
+	font-size: 1.25rem;
+	color: var(--color-text, #252525);
+	outline: none;
+	min-width: 0;
+}
+.search-drawer__input::placeholder {
+	color: var(--color-text-muted, #767676);
+}
+.search-drawer__submit {
+	flex: 0 0 auto;
+	background: var(--color-accent, #242424);
+	color: var(--color-accent-text, #ffffff);
+	border: none;
+	height: 44px;
+	padding: 0 1.75rem;
+	font-size: 0.875rem;
+	font-weight: 500;
+	letter-spacing: 0.05em;
+	text-transform: uppercase;
+	cursor: pointer;
+	transition: opacity 0.2s ease;
+}
+.search-drawer__submit:hover {
+	opacity: 0.85;
+}
+.search-drawer__picks {
+	margin-top: 2rem;
+}
+.search-drawer__picks-label {
+	font-size: 0.75rem;
+	font-weight: 600;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--color-text-muted, #767676);
+	margin: 0 0 1rem;
+}
+.search-drawer__picks-grid {
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	gap: 1rem;
+}
+.search-drawer__pick {
+	display: flex;
+	align-items: center;
+	gap: 0.85rem;
+	text-decoration: none;
+	color: inherit;
+	padding: 0.65rem;
+	border: 1px solid var(--color-border, #e0dedd);
+	background: var(--color-surface, #f2f0ef);
+	transition: opacity 0.2s ease;
+}
+.search-drawer__pick:hover {
+	opacity: 0.8;
+}
+.search-drawer__pick-img {
+	flex: 0 0 56px;
+	width: 56px;
+	height: 56px;
+	overflow: hidden;
+	background: var(--color-bg, #faf9f9);
+}
+.search-drawer__pick-img img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: block;
+}
+.search-drawer__pick-info {
+	display: flex;
+	flex-direction: column;
+	gap: 0.2rem;
+	min-width: 0;
+}
+.search-drawer__pick-title {
+	font-size: 0.8125rem;
+	font-weight: 500;
+	color: var(--color-text, #252525);
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+.search-drawer__pick-price {
+	font-size: 0.8125rem;
+	color: var(--color-text-muted, #767676);
+}
+@media (max-width: 768px) {
+	.search-drawer__picks-grid {
+		grid-template-columns: repeat(2, 1fr);
+	}
+	.search-drawer__inner {
+		padding-top: 3.5rem;
+		padding-bottom: 2rem;
+	}
+	.search-drawer__close {
+		top: 0.75rem;
+		right: 1rem;
+		font-size: 1.5rem;
+	}
+	.search-drawer__form {
+		margin-top: 0;
+	}
+	.search-drawer__input {
+		font-size: 1rem;
+	}
+}
+@media (max-width: 480px) {
+	.search-drawer__picks-grid {
+		grid-template-columns: 1fr;
+	}
+}
+.our-story .elementor-widget-image img {
+	width: 100%;
+	height: 480px;
+	object-fit: cover;
+	display: block;
+}
+/* Pass the original .our-story__content flex centering through the
+   container > column > widget-wrap chain. */
+.our-story__content > .elementor-container {
+	width: 100%;
+	display: flex;
+	flex-direction: column;
+}
+.our-story__content .elementor-column,
+.our-story__content .elementor-widget-wrap {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	width: 100%;
+}
+
+/* ----------------------------------------------------------------- Contact */
+.contact-section > .elementor-container {
+	max-width: var(--max-page-width, 1400px) !important;
+	margin: 0 auto !important;
+	padding: 0 var(--page-margin, 24px) !important;
+	display: grid !important;
+	grid-template-columns: 1fr 1fr !important;
+	gap: clamp(2rem, 5vw, 4rem) !important;
+}
+.contact-section > .elementor-container > .elementor-column {
+	width: 100% !important;
+	padding: 0 !important;
+}
+@media (max-width: 768px) {
+	.contact-section > .elementor-container { grid-template-columns: 1fr !important; }
+}
+
+/* 移除右侧表单后的单列联系页：容器不再用 1400px + auto 居中（父级不居中时会整体偏移），
+   改为撑满 section 的 flex 竖排，内容列固定 720px 居中，中心必然落在页面中线上。 */
+.contact-section--solo > .elementor-container {
+	display: flex !important;
+	flex-direction: column !important;
+	align-items: center !important;
+	justify-content: center !important;
+	width: 100% !important;
+	max-width: 100% !important;
+	margin: 0 !important;
+	padding: 0 var(--page-margin, 24px) !important;
+	box-sizing: border-box !important;
+	gap: 0 !important;
+}
+.contact-section--solo .contact-info {
+	width: 100% !important;
+	max-width: 720px !important;
+	margin: 0 auto !important;
+	padding: 0 !important;
+}
+.contact-section--solo .contact-info,
+.contact-section--solo .contact-info .elementor-widget-wrap {
+	text-align: center;
+}
+
+/* --------------------------------------------------------------------------
+   Video Hero — propagate height through Elementor's container chain
+   --------------------------------------------------------------------------
+   The hero section itself has min-height:70vh, but its children (track,
+   slide, media) rely on height:100% which doesn't resolve when only a
+   min-height is set. Worse, the chain above it (elementor-section →
+   container → column → column-wrap → widget-wrap → widget →
+   widget-container) all default to content-height, so the section
+   collapses to whatever the natural flow height would be and the track
+   and slides don't get the full 70vh. Fix: explicitly height the section
+   AND force every ancestor in the Elementor chain to height:100%. */
+
+/* 1) The hero itself — explicit height (not just min) so 100% children
+   resolve. min-height keeps a tall floor on very narrow viewports. */
+.elementor-widget-html .video-hero,
+.video-hero {
+	height: 70vh !important;
+	min-height: 500px !important;
+	max-height: 90vh !important;
+}
+@media (max-width: 768px) {
+	.elementor-widget-html .video-hero,
+	.video-hero {
+		height: 80vh !important;
+		min-height: 420px !important;
+		max-height: none !important;
+	}
+}
+
+/* 2) All ancestors in the Elementor chain — propagate height:100% so the
+   hero's min-height doesn't collapse to content height. */
+.elementor-widget-html:has(.video-hero),
+.elementor-widget-html:has(.video-hero) .elementor-widget-container,
+.elementor-widget-wrap:has(.video-hero),
+.elementor-column-wrap:has(.video-hero),
+.elementor-column:has(.video-hero),
+.elementor-container:has(.video-hero),
+.elementor-section:has(.video-hero) {
+	height: 100% !important;
+	min-height: 100% !important;
+}
+
+/* 3) Slideshow internals — explicit height for the track/slide/media since
+   flex + height:100% + min-height on ancestor is fragile cross-browser. */
+.video-hero--slideshow .video-hero__track {
+	height: 70vh !important;
+	min-height: 500px !important;
+}
+@media (max-width: 768px) {
+	.video-hero--slideshow .video-hero__track {
+		height: 80vh !important;
+		min-height: 420px !important;
+	}
+}
+.video-hero--slideshow .video-hero__slide {
+	height: 100% !important;
+	min-height: inherit !important;
+}
+.video-hero__slide .video-hero__media img,
+.video-hero__slide .video-hero__media video {
+	width: 100% !important;
+	height: 100% !important;
+	object-fit: cover !important;
+	display: block !important;
+}
+
+/* --------------------------------------------------------------------------
+   Blog list — native WP blog page (index.php)
+   -------------------------------------------------------------------------- */
+.landot-section-title {
+	font-family: var(--font-heading);
+	font-size: clamp(1.75rem, 4vw, 2.5rem);
+	font-weight: 600;
+	line-height: 1.2;
+	margin: 0 0 3rem;
+	color: var(--color-text, #252525);
+	text-align: left;
+}
+.landot-posts {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 2.5rem;
+}
+@media (max-width: 1024px) {
+	.landot-posts { grid-template-columns: repeat(2, 1fr); gap: 2rem; }
+}
+@media (max-width: 640px) {
+	.landot-posts { grid-template-columns: 1fr; gap: 1.75rem; }
+}
+.landot-post {
+	display: flex;
+	flex-direction: column;
+	gap: 1rem;
+}
+.landot-post__thumb {
+	display: block;
+	width: 100%;
+	aspect-ratio: 4/3;
+	overflow: hidden;
+	background: #f2f0ef;
+}
+.landot-post__thumb img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: block;
+	transition: transform 0.3s ease;
+}
+.landot-post__thumb:hover img {
+	transform: scale(1.03);
+}
+.landot-post__title {
+	margin: 0;
+	font-family: var(--font-heading);
+	font-size: 1.125rem;
+	font-weight: 600;
+	line-height: 1.3;
+}
+.landot-post__title a {
+	color: var(--color-text, #252525);
+	text-decoration: none;
+}
+.landot-post__title a:hover {
+	color: var(--color-accent, #242424);
+	text-decoration: underline;
+}
+.landot-post__meta {
+	font-size: 0.8125rem;
+	color: var(--color-text-muted, #767676);
+	letter-spacing: 0.02em;
+	text-transform: uppercase;
+}
+.landot-post__excerpt {
+	font-size: 0.875rem;
+	color: var(--color-text-muted, #767676);
+	line-height: 1.6;
+	margin: 0;
+}
+.landot-post__excerpt p {
+	margin: 0;
+}
+/* Blog page header — same treatment as hero for the top area */
+body.blog .content,
+body.home .content,
+body.page .content { padding-top: 0; }
+.blog .section > .container,
+.archive .section > .container { padding-top: 4rem; padding-bottom: 5rem; }
+
+/* --------------------------------------------------------------------------
+   Built-in shop fallback (WooCommerce absent)
+   -------------------------------------------------------------------------- */
+.landot-shop-wrapper .woocommerce-products-header__title {
+	font-family: var(--font-heading);
+	font-size: 1.5rem;
+	font-weight: 600;
+	margin: 0 0 2rem;
+}
+.landot-products-grid {
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	gap: 2.5rem;
+	padding-top: 2rem;
+}
+@media (max-width: 1024px) { .landot-products-grid { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 768px) { .landot-products-grid { grid-template-columns: repeat(2, 1fr); gap: 1.5rem; } }
+@media (max-width: 480px) { .landot-products-grid { grid-template-columns: 1fr; } }
+
+/* Product card — DEFERRED to theme.css.
+   This block used to ship a parallel definition that conflicted with
+   theme.css (different .product-card layout, a non-existent
+   .product-card__quick-add-wrap wrapper, wrong quick-add button
+   styling). theme.css is the single source of truth for product-card;
+   keep only WooCommerce-specific overrides here. */
+
+/* Category filter buttons. */
+.category-filter {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	padding: 1.5rem 0 0.5rem;
+	border-bottom: 1px solid var(--color-border, #E0DEDD);
+}
+.category-filter__button {
+	background: transparent;
+	border: 1px solid var(--color-border, #E0DEDD);
+	color: var(--color-text, #252525);
+	font-size: 0.8125rem;
+	padding: 0.4rem 1rem;
+	cursor: pointer;
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+	border-radius: 0;
+	font-family: inherit;
+}
+.category-filter__button.is-active,
+.category-filter__button:hover {
+	background: var(--color-accent, #242424);
+	color: #fff;
+	border-color: var(--color-accent, #242424);
+}
+
+/* Single product page (built-in). */
+.landot-product-page {
+	padding-top: 1.5rem;
+	padding-bottom: 5rem;
+}
+.landot-breadcrumb {
+	font-size: 0.8125rem;
+	color: var(--color-text-muted, #767676);
+	margin-bottom: 2rem;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	align-items: center;
+}
+.landot-breadcrumb a {
+	color: var(--color-text-muted, #767676);
+	text-decoration: none;
+	transition: color 0.2s ease;
+}
+.landot-breadcrumb a:hover { color: var(--color-text, #252525); }
+.landot-breadcrumb__sep { opacity: 0.5; }
+.landot-breadcrumb__current { color: var(--color-text, #252525); }
+
+.landot-single-product {
+	display: grid;
+	grid-template-columns: 1.2fr 1fr;
+	gap: 4rem;
+	padding: 0 0 4rem;
+	align-items: start;
+	max-width: 1280px;
+	margin: 0 auto;
+}
+@media (max-width: 900px) {
+	.landot-single-product { grid-template-columns: 1fr; gap: 2rem; }
+}
+
+.landot-single-product__gallery { position: relative; }
+.landot-single-product__image {
+	width: 100%;
+	aspect-ratio: 1/1;
+	max-height: 520px;
+	object-fit: cover;
+	display: block;
+	background: #f2f0ef;
+}
+.landot-single-product__image--placeholder {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+.landot-single-product__image--placeholder img {
+	width: 100%;
+	max-width: 60%;
+	opacity: 0.55;
+}
+
+/* Mobile aspect-ratio override (must come AFTER base .landot-single-product__image rule) */
+@media (max-width: 900px) {
+	.landot-single-product__image {
+		aspect-ratio: 4/3;
+		max-height: 55vh;
+	}
+}
+
+.landot-single-product__info { padding-top: 0.5rem; }
+.landot-single-product__cat {
+	display: block;
+	font-size: 0.75rem;
+	text-transform: uppercase;
+	letter-spacing: 0.08em;
+	color: var(--color-text-muted, #767676);
+	margin-bottom: 0.6rem;
+}
+.landot-single-product__title {
+	font-family: var(--font-heading);
+	font-size: clamp(1.6rem, 3vw, 2.4rem);
+	font-weight: 600;
+	margin: 0 0 0.75rem;
+	line-height: 1.2;
+	color: var(--color-text, #252525);
+}
+.landot-single-product__price {
+	display: block;
+	font-size: 1.4rem;
+	font-weight: 600;
+	color: var(--color-text, #252525);
+	margin-bottom: 1.25rem;
+}
+.landot-single-product__divider {
+	height: 1px;
+	background: var(--color-border, #E0DEDD);
+	margin-bottom: 1.5rem;
+}
+.landot-single-product__colours {
+	display: flex;
+	align-items: center;
+	gap: 0.6rem;
+	margin-bottom: 1rem;
+	flex-wrap: wrap;
+}
+.landot-single-product__label {
+	font-size: 0.8125rem;
+	color: var(--color-text-muted, #767676);
+	margin-right: 0.25rem;
+}
+.landot-single-product__sku {
+	font-size: 0.8125rem;
+	color: var(--color-text-muted, #767676);
+	margin: 0 0 1.5rem;
+}
+.landot-single-product__desc {
+	font-size: 0.9375rem;
+	line-height: 1.75;
+	color: var(--color-text, #252525);
+	margin-bottom: 1.75rem;
+}
+.landot-single-product__desc p:last-child { margin-bottom: 0; }
+
+.landot-single-product__trust {
+	list-style: none;
+	margin: 0 0 2rem;
+	padding: 1.25rem 0;
+	border-top: 1px solid var(--color-border, #E0DEDD);
+	border-bottom: 1px solid var(--color-border, #E0DEDD);
+	display: grid;
+	gap: 0.75rem;
+}
+.landot-single-product__trust li {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+	font-size: 0.875rem;
+	color: var(--color-text, #252525);
+}
+.landot-single-product__trust svg {
+	color: var(--color-text, #252525);
+	flex-shrink: 0;
+}
+.landot-single-product__cta {
+	display: grid;
+	gap: 0.75rem;
+}
+@media (min-width: 641px) {
+	.landot-single-product__cta { grid-template-columns: 1fr 1fr; }
+}
+
+/* Related products */
+.landot-related { padding-top: 1rem; }
+.landot-related__title {
+	font-family: var(--font-heading);
+	font-size: clamp(1.25rem, 2.5vw, 1.75rem);
+	font-weight: 600;
+	text-align: center;
+	margin: 0 0 2.5rem;
+}
+.landot-related__grid { margin-bottom: 0; }
+
+/* --------------------------------------------------------------------------
+   Influencers page
+   -------------------------------------------------------------------------- */
+.influencers-hero {
+	padding: 4rem 24px 2rem !important;
+	text-align: center;
+}
+.influencers-hero h1 {
+	font-family: var(--font-heading);
+	font-size: clamp(2rem, 5vw, 3rem);
+	font-weight: 600;
+	margin: 0.5rem 0 1rem;
+}
+.influencers-intro {
+	max-width: 640px;
+	margin: 0 auto 1.5rem;
+	color: var(--color-text-muted, #767676);
+	line-height: 1.7;
+}
+.influencer-grid {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 2rem;
+	max-width: 1080px;
+	margin: 0 auto;
+	padding: 2rem 24px 4rem;
+}
+@media (max-width: 1024px) { .influencer-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 640px) { .influencer-grid { grid-template-columns: 1fr; gap: 1.75rem; } }
+.influencer-card {
+	text-align: center;
+}
+.influencer-card__img {
+	width: 100%;
+	aspect-ratio: 4/5;
+	object-fit: cover;
+	display: block;
+	background: #f2f0ef;
+	margin-bottom: 1rem;
+	transition: transform 0.3s ease;
+}
+.influencer-card:hover .influencer-card__img { transform: scale(1.02); }
+/* Photo wrapped in a link to the creator's social profile (only when a URL is set). */
+.influencer-card__link {
+	display: block;
+	color: inherit;
+	text-decoration: none;
+}
+.influencer-card__name {
+	font-family: var(--font-heading);
+	font-size: 1rem;
+	font-weight: 600;
+	margin: 0 0 0.25rem;
+}
+.influencer-card__handle {
+	font-size: 0.8125rem;
+	color: var(--color-text-muted, #767676);
+	margin: 0 0 0.25rem;
+}
+.influencer-card__stat {
+	font-size: 0.75rem;
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+	color: var(--color-text-muted, #767676);
+	margin: 0;
+}
+/* Bottom CTA block that now sits BELOW the creator grid. */
+.influencers-cta {
+	padding: 1rem 24px 5rem !important;
+	text-align: center;
+}
+.influencers-cta h2 {
+	font-family: var(--font-heading);
+	font-size: clamp(1.5rem, 4vw, 2.25rem);
+	font-weight: 600;
+	margin: 0 0 0.75rem;
+}
+

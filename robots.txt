@@ -1,0 +1,11 @@
+b7
+# START YOAST BLOCK
+# ---------------------------
+User-agent: *
+Disallow:
+
+Sitemap: https://ads819.github.io/sitemap_index.xml
+# ---------------------------
+# END YOAST BLOCK
+0
+

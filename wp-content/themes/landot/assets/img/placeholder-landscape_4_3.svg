@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">
+  <rect width="1200" height="900" fill="#ece7e0"/>
+  <rect x="40" y="40" width="1120" height="820" fill="none" stroke="#c8bfb4" stroke-width="2" stroke-dasharray="12 10"/>
+  <g fill="#8a8075" font-family="Georgia, 'Times New Roman', serif" text-anchor="middle">
+    <text x="600" y="435" font-size="44" letter-spacing="7">LANDOT/CRFTOP</text>
+    <text x="600" y="498" font-size="21" letter-spacing="3" fill="#a39a8e">REPLACE THIS IMAGE IN ELEMENTOR</text>
+    <text x="600" y="540" font-size="18" letter-spacing="2" fill="#b5ada2">1200 × 900</text>
+  </g>
+</svg>
