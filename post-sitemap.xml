@@ -2,7 +2,7 @@
 <urlset xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9 http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd http://www.google.com/schemas/sitemap-image/1.1 http://www.google.com/schemas/sitemap-image/1.1/sitemap-image.xsd" xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 	<url>
 		<loc>https://ads819.github.io/blog/</loc>
-		<lastmod>2026-12-04T07:05:31+00:00</lastmod>
+		<lastmod>2027-01-02</lastmod>
 	</url>
 	<url>
 		<loc>https://ads819.github.io/which-direction-should-you-curl-your-hair-with-an-automatic-curler/</loc>
@@ -601,17 +601,17 @@
 		<loc>https://ads819.github.io/crftop-hd020-unboxing-checklist/</loc>
 		<lastmod>2026-12-30T09:51:06+00:00</lastmod>
 		<image:image>
-			<image:loc>https://ads819.github.io/wp-content/uploads/2026/12/unboxing-check-scene-v8.png</image:loc>
+			<image:loc>https://ads819.github.io/wp-content/uploads/2026/12/unboxing-check-scene-v8.webp</image:loc>
 		</image:image>
 	</url>
 <url>
 		<loc>https://ads819.github.io/install-crftop-hd020-oil-cartridge/</loc>
 		<lastmod>2026-12-30T09:51:07+00:00</lastmod>
 		<image:image>
-			<image:loc>https://ads819.github.io/wp-content/uploads/2026/12/cartridge-outlet-scene-v8.png</image:loc>
+			<image:loc>https://ads819.github.io/wp-content/uploads/2026/12/cartridge-outlet-scene-v8.webp</image:loc>
 		</image:image>
 		<image:image>
-			<image:loc>https://ads819.github.io/wp-content/uploads/2026/12/cartridge-fitting-detail-v8.png</image:loc>
+			<image:loc>https://ads819.github.io/wp-content/uploads/2026/12/cartridge-fitting-detail-v8.webp</image:loc>
 		</image:image>
 	</url>
 </urlset>
